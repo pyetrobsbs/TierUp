@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		965E859E30CC45DF00431C60 /* TierStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 965E859D30CC45DF00431C60 /* TierStore.swift */; };
 		969686D330B8C9E2000FD1B5 /* TierUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969686D230B8C9E2000FD1B5 /* TierUpApp.swift */; };
 		969686D530B8C9E2000FD1B5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969686D430B8C9E2000FD1B5 /* ContentView.swift */; };
 		969686D730B8C9E5000FD1B5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 969686D630B8C9E5000FD1B5 /* Assets.xcassets */; };
@@ -16,10 +17,10 @@
 		969686E530B8CCB7000FD1B5 /* TabuleiroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969686E430B8CCB6000FD1B5 /* TabuleiroView.swift */; };
 		969686E730B8CCC2000FD1B5 /* DetalheItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969686E630B8CCC2000FD1B5 /* DetalheItemView.swift */; };
 		969686E930B8CCE2000FD1B5 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969686E830B8CCE2000FD1B5 /* CardView.swift */; };
-		969686EB30B8CCEB000FD1B5 /* DetalheItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969686EA30B8CCEB000FD1B5 /* DetalheItemView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		965E859D30CC45DF00431C60 /* TierStore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TierStore.swift; path = TierUp/TierStore.swift; sourceTree = "<group>"; };
 		969686CF30B8C9E2000FD1B5 /* TierUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TierUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		969686D230B8C9E2000FD1B5 /* TierUpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TierUpApp.swift; sourceTree = "<group>"; };
 		969686D430B8C9E2000FD1B5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -30,7 +31,6 @@
 		969686E430B8CCB6000FD1B5 /* TabuleiroView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TabuleiroView.swift; sourceTree = "<group>"; };
 		969686E630B8CCC2000FD1B5 /* DetalheItemView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DetalheItemView.swift; sourceTree = "<group>"; };
 		969686E830B8CCE2000FD1B5 /* CardView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
-		969686EA30B8CCEB000FD1B5 /* DetalheItemView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DetalheItemView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,6 +47,7 @@
 		969686C630B8C9E2000FD1B5 = {
 			isa = PBXGroup;
 			children = (
+				965E859D30CC45DF00431C60 /* TierStore.swift */,
 				969686D130B8C9E2000FD1B5 /* TierUp */,
 				969686D030B8C9E2000FD1B5 /* Products */,
 			);
@@ -66,7 +67,6 @@
 				969686D230B8C9E2000FD1B5 /* TierUpApp.swift */,
 				969686E830B8CCE2000FD1B5 /* CardView.swift */,
 				969686E630B8CCC2000FD1B5 /* DetalheItemView.swift */,
-				969686EA30B8CCEB000FD1B5 /* DetalheItemView.swift */,
 				969686E430B8CCB6000FD1B5 /* TabuleiroView.swift */,
 				969686E230B8CCAA000FD1B5 /* ListasView.swift */,
 				969686E030B8CC81000FD1B5 /* Models.swift */,
@@ -156,9 +156,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				969686E930B8CCE2000FD1B5 /* CardView.swift in Sources */,
-				969686EB30B8CCEB000FD1B5 /* DetalheItemView.swift in Sources */,
 				969686E130B8CC82000FD1B5 /* Models.swift in Sources */,
 				969686E730B8CCC2000FD1B5 /* DetalheItemView.swift in Sources */,
+				965E859E30CC45DF00431C60 /* TierStore.swift in Sources */,
 				969686E530B8CCB7000FD1B5 /* TabuleiroView.swift in Sources */,
 				969686D530B8C9E2000FD1B5 /* ContentView.swift in Sources */,
 				969686E330B8CCAA000FD1B5 /* ListasView.swift in Sources */,
