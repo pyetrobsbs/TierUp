@@ -18,6 +18,7 @@ struct TierUpApp: App {
             // .environmentObject partilha o store com todos os ecrãs.
             ListasView()
                 .environmentObject(store)
+                .tint(.indigo)   // cor principal da app (botões, links)
         }
     }
 }

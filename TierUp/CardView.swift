@@ -30,6 +30,8 @@ struct CardView: View {
         }
         .padding(6)
         .frame(width: 80, height: 70)
+        // Duas camadas de fundo: a cor da tier bem clarinha por cima do fundo normal
+        .background(cor.opacity(0.12))
         .background(Color(.systemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 10))
         .overlay(

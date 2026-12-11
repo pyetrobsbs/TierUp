@@ -107,6 +107,23 @@ Protocolos (o que vem depois dos `:`):
 - Fila destacada (borda + `scaleEffect`) durante o arrasto.
 - Vibração (`UIImpactFeedbackGenerator`) ao mudar de tier.
 
+## Passo 6b — Melhorias visuais
+
+| O quê | Onde | Como |
+|---|---|---|
+| Cor por categoria | `Models.swift`, `Categoria.cor` | Mais um `switch`, igual ao das tiers |
+| Ícone da lista num quadrado com gradiente | `ListasView.swift`, `LinhaLista` | `LinearGradient(colors:startPoint:endPoint:)` + `clipShape` |
+| Etiquetas "S 2 · A 1" em cada lista | `ListasView.swift`, `LinhaLista` | `ForEach(Tier.allCases)` + `if quantos > 0` (só mostra tiers com itens) |
+| Barra de progresso no tabuleiro | `TabuleiroView.swift`, `cabecalho` | `ProgressView(value:total:)`; fica verde e diz "🎉 Tudo classificado!" quando não sobra nada |
+| Etiqueta da tier com gradiente | `TabuleiroView.swift`, `fila` | `LinearGradient` de `cor` para `cor.opacity(0.7)` |
+| Espaço vazio tracejado "Larga aqui" | `TabuleiroView.swift`, `fila` | `.stroke(style: StrokeStyle(dash: [5]))` |
+| Cards a crescer/desvanecer ao mudar de fila | `TabuleiroView.swift`, `ForEach` dos cards | `.transition(.scale.combined(with: .opacity))` — funciona porque a mudança é feita dentro de `withAnimation` |
+| Card com fundo da cor da tier | `CardView.swift` | Dois `.background`: o segundo fica **por trás** do primeiro |
+| Cor principal da app | `TierUpApp.swift` | `.tint(.indigo)` — muda a cor dos botões e links |
+
+**Pergunta possível:** *"O que é uma transition?"* → É a animação de um elemento a **entrar ou sair** do ecrã.
+`withAnimation` diz *quando* animar; `.transition` diz *como* o elemento aparece/desaparece.
+
 ---
 
 ## Possíveis perguntas do professor (e respostas)

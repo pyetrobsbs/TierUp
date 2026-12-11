@@ -46,11 +46,9 @@ struct TabuleiroView: View {
     private func tabuleiro(_ lista: TierList) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
-                campoAdicionar
+                cabecalho(lista)
 
-                Text("Toca num card para o editar. Arrasta-o, ou mantém premido, para mudar de tier.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                campoAdicionar
 
                 // Uma fila para cada tier: S, A, B, C, D
                 ForEach(Tier.allCases) { tier in
@@ -71,6 +69,31 @@ struct TabuleiroView: View {
             }
             .padding()
         }
+    }
+
+    // MARK: - Cabeçalho com progresso
+
+    /// Mostra quantos itens já têm tier, com uma barra de progresso.
+    private func cabecalho(_ lista: TierList) -> some View {
+        let total = lista.itens.count
+        let classificados = total - lista.itensNaTier(nil).count
+        let tudoFeito = total > 0 && classificados == total
+
+        return VStack(alignment: .leading, spacing: 8) {
+            Text(tudoFeito ? "🎉 Tudo classificado!" : "\(classificados) de \(total) classificados")
+                .font(.subheadline.bold())
+
+            // max(total, 1) evita uma barra com total 0
+            ProgressView(value: Double(classificados), total: Double(max(total, 1)))
+                .tint(tudoFeito ? Color.green : Color.indigo)
+
+            Text("Toca num card para o editar. Arrasta-o, ou mantém premido, para mudar de tier.")
+                .font(.caption)
+                .foregroundColor(.secondary)
+        }
+        .padding()
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     // MARK: - Adicionar item
@@ -117,19 +140,32 @@ struct TabuleiroView: View {
             }
             .foregroundColor(.black)
             .frame(width: 60, height: 90)
-            .background(cor)
+            .background(
+                // Gradiente: a cor da tier, um pouco mais clara em baixo
+                LinearGradient(colors: [cor, cor.opacity(0.7)],
+                               startPoint: .top,
+                               endPoint: .bottom)
+            )
 
             // Cards, com scroll horizontal se forem muitos
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     if itens.isEmpty {
+                        // Espaço vazio com borda tracejada, do tamanho de um card
                         Text("Larga aqui")
                             .font(.caption)
                             .foregroundColor(.secondary)
-                            .padding(.horizontal, 8)
+                            .frame(width: 80, height: 70)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .stroke(style: StrokeStyle(lineWidth: 1.5, dash: [5]))
+                                    .foregroundColor(.secondary)
+                            )
                     }
                     ForEach(itens) { item in
                         cartao(item)
+                            // Ao entrar/sair de uma fila, o card cresce/encolhe e aparece/desaparece
+                            .transition(.scale.combined(with: .opacity))
                     }
                 }
                 .padding(.horizontal, 8)

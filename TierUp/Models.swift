@@ -64,6 +64,16 @@ enum Categoria: String, CaseIterable, Identifiable, Codable, Hashable {
         case .outro: return "square.grid.2x2.fill"
         }
     }
+
+    // Cor de cada categoria (fundo do ícone no ecrã 1)
+    var cor: Color {
+        switch self {
+        case .anime: return .pink
+        case .jogos: return .purple
+        case .filmes: return .indigo
+        case .outro: return .teal
+        }
+    }
 }
 
 // MARK: - ItemTier

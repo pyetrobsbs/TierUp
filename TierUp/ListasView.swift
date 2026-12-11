@@ -73,18 +73,41 @@ struct LinhaLista: View {
         let total = lista.itens.count
         let classificados = total - lista.itensNaTier(nil).count
 
-        HStack(spacing: 12) {
+        HStack(spacing: 14) {
+            // Ícone da categoria num quadrado com gradiente
             Image(systemName: lista.categoria.icone)
-                .font(.title2)
-                .foregroundColor(.accentColor)
-                .frame(width: 36)
+                .font(.title3)
+                .foregroundColor(.white)
+                .frame(width: 44, height: 44)
+                .background(
+                    LinearGradient(colors: [lista.categoria.cor, lista.categoria.cor.opacity(0.6)],
+                                   startPoint: .topLeading,
+                                   endPoint: .bottomTrailing)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 10))
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text(lista.tema)
                     .font(.headline)
                 Text("\(lista.categoria.nome) · \(classificados) de \(total) classificados")
                     .font(.caption)
                     .foregroundColor(.secondary)
+
+                // Etiquetas pequenas: quantos itens há em cada tier (só as que têm itens)
+                HStack(spacing: 4) {
+                    ForEach(Tier.allCases) { tier in
+                        let quantos = lista.itensNaTier(tier).count
+                        if quantos > 0 {
+                            Text("\(tier.rawValue) \(quantos)")
+                                .font(.caption2.bold())
+                                .foregroundColor(.black)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(tier.cor)
+                                .clipShape(Capsule())
+                        }
+                    }
+                }
             }
         }
         .padding(.vertical, 4)
